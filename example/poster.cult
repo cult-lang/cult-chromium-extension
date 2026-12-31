@@ -1,0 +1,23 @@
+require func clear(rgba: int32) -> unit effects(graphics) from cult_graphics_v1.clear;
+require func rect(x: int32, y: int32, w: int32, h: int32, rgba: int32) -> unit effects(graphics) from cult_graphics_v1.fill_rect;
+require func width() -> int32 effects(graphics) from cult_graphics_v1.get_width;
+require func height() -> int32 effects(graphics) from cult_graphics_v1.get_height;
+
+expose func start() -> unit effects(graphics) {
+    const x: int32 = int32(192);
+    const y: int32 = int32(192);
+    const mint: int32 = int32(1055239167);
+    const gold: int32 = int32(0) - int32(4956929);
+    const rose: int32 = int32(0) - int32(262900481);
+
+    clear(int32(337720575));
+    rect(x - int32(96), y - int32(144), int32(192), int32(48), mint);
+    rect(x - int32(144), y - int32(96), int32(96), int32(192), mint);
+    rect(x - int32(96), y + int32(96), int32(192), int32(48), mint);
+    rect(x + int32(96), y - int32(96), int32(48), int32(48), gold);
+    rect(x + int32(96), y + int32(48), int32(48), int32(48), rose);
+    rect(x, y - int32(24), int32(48), int32(48), gold);
+    rect(width() - int32(144), height() - int32(64), int32(96), int32(16), rose);
+    rect(width() - int32(144), height() - int32(96), int32(96), int32(16), gold);
+    rect(width() - int32(144), height() - int32(128), int32(96), int32(16), mint);
+}

@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "Cult Wasm Viewer",
+  "version": "0.1.0",
+  "description": "Run a Cult index.wasm navigation on a native Canvas 2D surface.",
+  "permissions": ["declarativeNetRequestWithHostAccess"],
+  "host_permissions": ["http://*/*", "https://*/*"],
+  "background": { "service_worker": "install.js" },
+  "web_accessible_resources": [{
+    "resources": ["viewer.html"],
+    "matches": ["http://*/*", "https://*/*"]
+  }],
+  "sandbox": { "pages": ["sandbox.html"] },
+  "content_security_policy": {
+    "extension_pages": "default-src 'none'; script-src 'self'; style-src 'self'; frame-src 'self'; frame-ancestors 'none'; connect-src http: https:; object-src 'none'; base-uri 'none'",
+    "sandbox": "sandbox allow-scripts; default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; worker-src blob:; connect-src 'none'; object-src 'none'; base-uri 'none'"
+  }
+}
